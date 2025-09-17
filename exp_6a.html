@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Shop</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f8f8f8;
+    }
+    h1 {
+      background-color: #b22222;
+      color: white;
+      padding: 15px;
+      margin: 0;
+    }
+    .cake-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+      gap: 20px;
+    }
+    .cake {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      width: 200px;
+    }
+    .cake img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .order-box {
+      background: #fff;
+      width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px #ccc;
+      text-align: left;
+    }
+    .order-box label {
+      font-weight: bold;
+    }
+    .order-box input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .order-box button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .order-box button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CAKE SHOP</h1>
+
+  <div class="cake-container">
+    <div class="cake">
+      <img src="../exp_6/images.jpeg" alt="Rainbow Cake">
+      <p>Rainbow Cake – Rs. 300</p>
+    </div>
+    <div class="cake">
+      <img src="../exp_6/download.jpeg" alt="Chocolate Cake" style="height: 200px;">
+      <p>Chocolate Cake – Rs. 200</p>
+    </div>
+    <div class="cake">
+      <img src="../exp_6/images (1).jpeg" alt="Red Velvet Cake" >
+      <p>Red Velvet Cake – Rs. 250</p>
+    </div>
+    <div class="cake">
+      <img src="../exp_6/download (1).jpeg" alt="Black Forest Cake">
+      <p>Black Forest Cake – Rs. 350</p>
+    </div>
+  </div>
+
+  <div class="order-box">
+    <h2 style="text-align:center; color:#007bff;">Order Cake</h2>
+
+    <label>Rainbow Cake (Quantity)</label>
+    <input type="number" id="rainbow" value="0" min="0">
+
+    <label>Chocolate Cake (Quantity)</label>
+    <input type="number" id="chocolate" value="0" min="0">
+
+    <label>Red Velvet Cake (Quantity)</label>
+    <input type="number" id="redvelvet" value="0" min="0">
+
+    <label>Black Forest Cake (Quantity)</label>
+    <input type="number" id="blackforest" value="0" min="0">
+
+    <button id="placeOrder">Place Order</button>
+
+    <div class="result" id="totalPrice"></div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#placeOrder").click(function(){
+        let rainbow = $("#rainbow").val() * 300;
+        let chocolate = $("#chocolate").val() * 200;
+        let redvelvet = $("#redvelvet").val() * 250;
+        let blackforest = $("#blackforest").val() * 350;
+
+        let total = rainbow + chocolate + redvelvet + blackforest;
+
+        $("#totalPrice").html("Purchase Order Bill!!!<br> Total Price: Rs. " + total);
+      });
+    });
+  </script>
+
+</body>
+</html>
